@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+dist/
+
+# Bundled GPL ffmpeg binary (64 MB, fetched separately — see README)
+tools/ffmpeg.exe
+
+# Test fixtures: real photos, never publishable
+samples/
+samples-extra/
+
+# Scratch
+*.user
+.vs/

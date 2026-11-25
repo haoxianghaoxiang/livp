@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <!-- 目标框架仍是系统自带的 .NET Framework 4.8：最终用户零安装 -->
+    <TargetFramework>net48</TargetFramework>
+    <!-- 语言版本：.NET SDK 7.0.100（本机已装）编译 net48，取 C# 9 -->
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <NoWarn>$(NoWarn);CS1591;NU1701</NoWarn>
+  </PropertyGroup>
+</Project>

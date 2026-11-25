@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>LiveAlbum.Tests</AssemblyName>
+    <RootNamespace>LiveAlbum.Tests</RootNamespace>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\src\IsExternalInit.cs" Link="IsExternalInit.cs" />
+    <Compile Include="..\src\Core\**\*.cs" LinkBase="Core" />
+  </ItemGroup>
+
+  <!-- FfmpegRunner.Discover() looks next to the exe and in <exe>\tools\.
+       Without this the transcode cases silently skip instead of running. -->
+  <ItemGroup>
+    <None Include="..\tools\ffmpeg.exe" Link="ffmpeg.exe" Condition="Exists('..\tools\ffmpeg.exe')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
