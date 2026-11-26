@@ -1,14 +1,13 @@
-# Build output
+# Intermediate build output (dist/ is committed on purpose — see README)
 bin/
 obj/
-dist/
-
-# Bundled GPL ffmpeg binary (64 MB, fetched separately — see README)
-tools/ffmpeg.exe
 
 # Test fixtures: real photos, never publishable
 samples/
 samples-extra/
+
+# Duplicate of dist/ffmpeg.exe — keep only one copy in the repo
+tools/ffmpeg.exe
 
 # Scratch
 *.user
